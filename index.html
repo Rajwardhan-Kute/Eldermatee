@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Eldermate — Prototype</title>
+  <meta name="description" content="Eldermate — AI-powered wellness & safety assistant for older adults. Prototype."/>
+  <link rel="stylesheet" href="/static/style.css"/>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- SITE HEADER / NAV -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/static/logo.svg" alt="Eldermate logo" class="logo"/>
+        <div>
+          <h1 class="brand-title">Eldermate <span class="proto">(Prototype)</span></h1>
+          <div class="brand-sub">AI wellness & safety assistant for older adults</div>
+        </div>
+      </div>
+
+      <nav class="site-nav" role="navigation" aria-label="Main">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#reminders">Reminders</a>
+        <a class="nav-link" href="/caregiver">Caregiver</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" role="region" aria-label="Hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h2>Gentle reminders. Real safety.</h2>
+        <p class="lead">Eldermate helps older adults stay on schedule and reach help quickly — thoughtfully designed with large controls, high contrast and voice support.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#reminders">Open App</a>
+          <a class="muted" href="#features">Learn more</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <!-- small illustration area (decorative) -->
+        <div class="illustration">👵🧑‍⚕️📱</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP AREA (keeps your existing reminder UI inside) -->
+  <main class="container" id="reminders" role="main">
+    <section class="app-shell">
+      <div class="app-top">
+        <div>
+          <h3 id="appTitle">Your Reminders</h3>
+          <div id="clock" class="clock" aria-live="polite">—</div>
+        </div>
+        <div class="access">
+          <label><input id="largeToggle" type="checkbox"> Large text</label>
+          <label><input id="contrastToggle" type="checkbox" checked> High contrast</label>
+          <a href="/caregiver" class="link">Caregiver view</a>
+        </div>
+      </div>
+
+      <!-- keep your create + list + sos sections (same ids: title, time, addBtn, remList, sosNetwork, sosOffline) -->
+      <section class="create" aria-labelledby="createTitle">
+        <h2 id="createTitle" class="section-title">Create reminder</h2>
+        <div class="inputs">
+          <input id="title" aria-label="Reminder title" placeholder="Reminder title (e.g., Take meds)" />
+          <input id="time" aria-label="Reminder time" type="datetime-local" />
+          <button id="addBtn" class="primary small">Add Reminder</button>
+          <button id="voiceBtn" class="muted small" aria-label="Voice command">🎤 Voice Command</button>
+        </div>
+      </section>
+
+      <section class="list" aria-labelledby="upcomingTitle">
+        <h2 id="upcomingTitle" class="section-title">Upcoming Reminders</h2>
+        <div id="emptyMsg" class="empty">Loading…</div>
+        <ul id="remList" class="card-list" aria-live="polite"></ul>
+      </section>
+
+      <section class="sos" aria-labelledby="sosTitle">
+        <h2 id="sosTitle" class="section-title">Emergency (SOS)</h2>
+        <div class="sos-actions">
+          <button id="sosNetwork" class="pill">Send SOS (Network)</button>
+          <button id="sosOffline" class="pill">Send SOS (Simulate Network Down)</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- small features summary -->
+    <aside id="features" class="features">
+      <h3>Key features</h3>
+      <ul>
+        <li>Accessible UI — large text & high contrast</li>
+        <li>Adaptive reminders and snooze intelligence</li>
+        <li>Offline SOS fallback</li>
+        <li>Caregiver summary & sharing</li>
+      </ul>
+    </aside>
+  </main>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="col">
+        <h4>About Eldermate</h4>
+        <p class="muted">Project for CS 487.</p>
+      </div>
+
+      <div class="col">
+        <h4>Quick links</h4>
+        <ul class="footer-links">
+          <li><a href="#reminders">Open app</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="/caregiver">Caregiver view</a></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h4>Contact</h4>
+        <p class="muted">Team Eldermate — <a href="mailto:team@eldermate.example">team@eldermate.example</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© <span id="year"></span> Eldermate — Prototype. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <audio id="chime" src="/static/chime.mp3" preload="auto"></audio>
+  <script src="/static/app.js"></script>
+  <script>
+    // small footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

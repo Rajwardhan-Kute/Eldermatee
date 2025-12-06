@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Eldermate logo">
+  <rect width="160" height="160" rx="24" fill="#0b6bff"/>
+  <g transform="translate(20,40)" fill="#fff" font-family="Arial, sans-serif" font-weight="700">
+    <text x="0" y="28" font-size="38">E</text>
+    <text x="40" y="28" font-size="24" fill="#fde68a">M</text>
+  </g>
+</svg>

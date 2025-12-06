@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Eldermate — Caregiver</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <div class="app soft normal" style="padding:24px;">
+    <header>
+      <h1>Caregiver Dashboard</h1>
+      <div>
+        <a href="/">Back to Elder View</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="summary">
+        <h2>Summary</h2>
+        <div id="summaryContent">Loading...</div>
+      </section>
+
+      <section id="upcoming">
+        <h2>Upcoming Reminders</h2>
+        <ul id="careList"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <small> caregiver view — no auth in this demo.</small>
+    </footer>
+  </div>
+
+  <script>
+    async function loadSummary(){
+      const r = await fetch('/api/caregiver/summary');
+      const data = await r.json();
+      document.getElementById('summaryContent').innerText = `${data.reminder_count} reminders`;
+      const careList = document.getElementById('careList');
+      careList.innerHTML = '';
+      (data.upcoming || []).forEach(it=>{
+        const li = document.createElement('li');
+        li.textContent = `${it.title} — ${new Date(it.time).toLocaleString()}`;
+        careList.appendChild(li);
+      });
+    }
+    window.addEventListener('load', loadSummary);
+  </script>
+</body>
+</html>
